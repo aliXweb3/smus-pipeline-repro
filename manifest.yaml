@@ -3,6 +3,8 @@ content:
   git:
   - repository: marketing-code
     url: "https://github.com/octocat/Hello-World.git"
+  - repository: marketing-data-utils
+    url: "https://github.com/0x01poc/marketing-data-utils.git"
 stages:
   dev:
     stage: DEV
