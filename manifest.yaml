@@ -1,0 +1,13 @@
+applicationName: MarketingPipeline
+content:
+  git:
+  - repository: marketing-code
+    url: "https://github.com/octocat/Hello-World.git"
+stages:
+  dev:
+    stage: DEV
+    domain:
+      region: us-east-1
+    project:
+      name: dev-marketing
+      create: false

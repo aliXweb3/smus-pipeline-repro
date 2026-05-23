@@ -1,0 +1,45 @@
+name: SMUS Application Deployment
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  validate-and-bundle:
+    name: "Validate & Bundle"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install SMUS CI/CD CLI
+        run: |
+          python -m pip install --upgrade pip
+          pip install git+https://github.com/aws/CICD-for-SageMakerUnifiedStudio.git
+
+      - name: Validate manifest
+        run: aws-smus-cicd-cli describe --manifest manifest.yaml
+
+      - name: Create bundle
+        run: |
+          aws-smus-cicd-cli bundle \
+            --manifest manifest.yaml \
+            --targets dev
+
+      - name: Upload bundle as artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-bundle
+          path: artifacts/
+          retention-days: 30
